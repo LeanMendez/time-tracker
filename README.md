@@ -49,6 +49,11 @@ If you want the binary to be accessible globally, you’ll need to add its path 
 
 ## Usage
 
+### Check the version
+
+Run `time-tracker -v` or `time-tracker --version` before or after initialization.
+The CLI reports the installed Go module version, or `dev` for an unversioned local build.
+
 ### Init command
 To start using the CLI you need to initialize the application by running 
 ```bash
