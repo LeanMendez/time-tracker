@@ -5,14 +5,23 @@ package cmd
 
 import (
 	"os"
+	"runtime/debug"
 
 	"github.com/spf13/cobra"
 )
 
+func buildVersion() string {
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
+}
+
 var rootCmd = &cobra.Command{
-	Use:   "time-tracker",
-	Short: "A simple time tracker cli",
-	Long: `A simple time tracker cli application. 
+	Use:     "time-tracker",
+	Short:   "A simple time tracker cli",
+	Version: buildVersion(),
+	Long: `A simple time tracker cli application.
 
 Time-tracker is a CLI library that allows you to add tasks to a list and track the time until complete them.
 This application generate a JSON file where all the data is stored.
